@@ -1,0 +1,410 @@
+{
+  "meta": {
+    "titre": "Situation d'avancement des marches UV en cours de realisation",
+    "organisme": "Direction Provinciale de l'Agriculture (DPA) d'Ouezzane",
+    "date_analyse": "2026-06-24",
+    "devise": "MAD (DH)",
+    "regle_taux_financier": "Taux financier = cumul des Decomptes Provisoires / Montant engage",
+    "note_composantes": "Le fichier source regroupe les marches en 3 composantes reelles : Programme lutte contre les effets d'incendie (Mielleries), Souks, et Mise a niveau. Il ne contient pas de marches 'Pistes / PMH / Points d'eau'."
+  },
+  "global": {
+    "nb_marches": 8,
+    "montant_initial": 70966778.62,
+    "montant_engage": 75023302.91,
+    "montant_paye": 10492417.0,
+    "reste_a_payer": 64530885.91,
+    "taux_financier": 0.1399,
+    "taux_physique_pondere": 25.8,
+    "avenant": 4056524.29,
+    "taux_avenant": 0.0572
+  },
+  "composantes": [
+    {
+      "code": "C1",
+      "nom": "Programme lutte contre les effets d'incendie",
+      "sous_titre": "Unites de valorisation du miel (Mielleries)",
+      "couleur": "#e76f51",
+      "agregats": {
+        "nb_marches": 2,
+        "montant_initial": 4968960.06,
+        "montant_engage": 5243097.7,
+        "montant_paye": 2271739.85,
+        "reste_a_payer": 2971357.85,
+        "taux_financier": 0.4333,
+        "taux_physique_pondere": 65.0,
+        "avenant": 274137.64,
+        "taux_avenant": 0.0552
+      }
+    },
+    {
+      "code": "C2",
+      "nom": "Souks",
+      "sous_titre": "Marches et souks hebdomadaires",
+      "couleur": "#2a9d8f",
+      "agregats": {
+        "nb_marches": 3,
+        "montant_initial": 58099542.48,
+        "montant_engage": 61408667.39,
+        "montant_paye": 6620158.03,
+        "reste_a_payer": 54788509.36,
+        "taux_financier": 0.1078,
+        "taux_physique_pondere": 20.7,
+        "avenant": 3309124.91,
+        "taux_avenant": 0.057
+      }
+    },
+    {
+      "code": "C3",
+      "nom": "Mise a niveau",
+      "sous_titre": "Unites de conservation & locaux des cooperatives",
+      "couleur": "#e9a000",
+      "agregats": {
+        "nb_marches": 3,
+        "montant_initial": 7898276.08,
+        "montant_engage": 8371537.82,
+        "montant_paye": 1600519.12,
+        "reste_a_payer": 6771018.7,
+        "taux_financier": 0.1912,
+        "taux_physique_pondere": 38.8,
+        "avenant": 473261.74,
+        "taux_avenant": 0.0599
+      }
+    }
+  ],
+  "marches": [
+    {
+      "composante": "C1",
+      "composante_nom": "Programme lutte contre les effets d'incendie",
+      "num_marche": "04/DPA.OZ/SAHA/2024",
+      "objet": "Travaux de construction d'une unité de valorisation du miel « miellerie » au niveau de la commune lamjaara, province de Ouezzane",
+      "entreprise": "ZAGO IMMOBILIER ET SERVICES SARL",
+      "montant_initial": 2400054.18,
+      "montant_engage": 2520057.48,
+      "cp": null,
+      "ce": 620057.18,
+      "avenant": 120003.3,
+      "taux_avenant": 0.05,
+      "paiements": [
+        {
+          "dp": "DP1",
+          "montant": 730863.22,
+          "date": "05/08/2025"
+        },
+        {
+          "dp": "DP3",
+          "montant": 422902.17,
+          "date": "18/05/2026"
+        }
+      ],
+      "nb_decomptes": 2,
+      "montant_paye": 1153765.39,
+      "reste_a_payer": 1366292.09,
+      "taux_financier": 0.4578,
+      "taux_financier_source": 0.45783296577822497,
+      "avancement_physique_pct": 65.0,
+      "avancement_physique_estime": true,
+      "phase": "Second oeuvre",
+      "statut_physique_texte": "second œuvre"
+    },
+    {
+      "composante": "C1",
+      "composante_nom": "Programme lutte contre les effets d'incendie",
+      "num_marche": "05/DPA.OZ/SAHA/2024",
+      "objet": "Travaux de construction d'une unité de valorisation du miel «miellerie» au niveau de la commune Zoumi, province de Ouezzane.",
+      "entreprise": "ZAGO IMMOBILIER ET SERVICES SARL",
+      "montant_initial": 2568905.88,
+      "montant_engage": 2723040.22,
+      "cp": null,
+      "ce": 823040.22,
+      "avenant": 154134.34,
+      "taux_avenant": 0.06,
+      "paiements": [
+        {
+          "dp": "DP1",
+          "montant": 655578.6,
+          "date": "29/09/2025"
+        },
+        {
+          "dp": "DP2",
+          "montant": 334545.56,
+          "date": "30/12/2025"
+        },
+        {
+          "dp": "DP3",
+          "montant": 127850.3,
+          "date": "18/05/2026"
+        }
+      ],
+      "nb_decomptes": 3,
+      "montant_paye": 1117974.46,
+      "reste_a_payer": 1605065.76,
+      "taux_financier": 0.4106,
+      "taux_financier_source": 0.41056112641626713,
+      "avancement_physique_pct": 65.0,
+      "avancement_physique_estime": true,
+      "phase": "Second oeuvre",
+      "statut_physique_texte": "second œuvre"
+    },
+    {
+      "composante": "C2",
+      "composante_nom": "Souks",
+      "num_marche": "26/DPA.OZ/SAHA/2025",
+      "objet": "Construction marché de légumes, fruits, poissons et viandes",
+      "entreprise": "STE AIT NASSER",
+      "montant_initial": 25280242.08,
+      "montant_engage": 26797056.5,
+      "cp": null,
+      "ce": 9600000.0,
+      "avenant": 1516814.42,
+      "taux_avenant": 0.06,
+      "paiements": [
+        {
+          "dp": "DP1",
+          "montant": 1106897.75,
+          "date": "29/12/2025"
+        },
+        {
+          "dp": "DP2",
+          "montant": 1252692.19,
+          "date": "09/04/2026"
+        },
+        {
+          "dp": "DP3",
+          "montant": 1001790.06,
+          "date": "07/05/2026"
+        }
+      ],
+      "nb_decomptes": 3,
+      "montant_paye": 3361380.0,
+      "reste_a_payer": 23435676.5,
+      "taux_financier": 0.1254,
+      "taux_financier_source": 0.1254384040276961,
+      "avancement_physique_pct": 21.0,
+      "avancement_physique_estime": false,
+      "phase": "Gros oeuvre",
+      "statut_physique_texte": null
+    },
+    {
+      "composante": "C2",
+      "composante_nom": "Souks",
+      "num_marche": "24/DPA.OZ/SAHA/2025",
+      "objet": "TRAVAUX DE CONSTRUCTION D’UN SOUK HEBDOMADAIRE A LA COMMUNE TERRITORIALE DE BOUQORRA –PROVINCE D’OUAZZANE.",
+      "entreprise": "NEO SIJILMASSA",
+      "montant_initial": 17134548.0,
+      "montant_engage": 18142620.88,
+      "cp": null,
+      "ce": 9000000.0,
+      "avenant": 1008072.88,
+      "taux_avenant": 0.0588,
+      "paiements": [
+        {
+          "dp": "DP1",
+          "montant": 1376899.06,
+          "date": "15/12/2025"
+        },
+        {
+          "dp": "DP2",
+          "montant": 1881878.97,
+          "date": "11/05/2026"
+        }
+      ],
+      "nb_decomptes": 2,
+      "montant_paye": 3258778.03,
+      "reste_a_payer": 14883842.85,
+      "taux_financier": 0.1796,
+      "taux_financier_source": 0.1796200257699482,
+      "avancement_physique_pct": 30.0,
+      "avancement_physique_estime": false,
+      "phase": "Gros oeuvre",
+      "statut_physique_texte": null
+    },
+    {
+      "composante": "C2",
+      "composante_nom": "Souks",
+      "num_marche": "25/DPA.OZ/SAHA/2025",
+      "objet": "TRAVAUX DE CONSTRUCTION Du SOUK HEBDOMADAIRE à LA COMMUNE TERRITORIALE ZOUMI –PROVINCE D’OUAZZANE",
+      "entreprise": "STE AIT NASSER",
+      "montant_initial": 15684752.4,
+      "montant_engage": 16468990.01,
+      "cp": null,
+      "ce": 13564100.0,
+      "avenant": 784237.61,
+      "taux_avenant": 0.05,
+      "paiements": [],
+      "nb_decomptes": 0,
+      "montant_paye": 0,
+      "reste_a_payer": 16468990.01,
+      "taux_financier": 0.0,
+      "taux_financier_source": 0.0,
+      "avancement_physique_pct": 10.0,
+      "avancement_physique_estime": true,
+      "phase": "Installation de chantier",
+      "statut_physique_texte": "installation de chantier"
+    },
+    {
+      "composante": "C3",
+      "composante_nom": "Mise a niveau",
+      "num_marche": "35/DPA.OZ/SAHA/2025",
+      "objet": "TRAVAUX D’ACHEVEMENT DE MISE EN PLACE D’UNE UNITE DE CONSERVATION DES OLIVES AU NIVEAU DE LA COMMUNE D’ASJEN PROVINCE D’OUEZZANE.",
+      "entreprise": "SOFUT",
+      "montant_initial": 4310580.0,
+      "montant_engage": 4568580.0,
+      "cp": 4252507.22,
+      "ce": 316072.78,
+      "avenant": 258000.0,
+      "taux_avenant": 0.0599,
+      "paiements": [],
+      "nb_decomptes": 0,
+      "montant_paye": 0,
+      "reste_a_payer": 4568580.0,
+      "taux_financier": 0.0,
+      "taux_financier_source": 0.0,
+      "avancement_physique_pct": 10.0,
+      "avancement_physique_estime": true,
+      "phase": "Installation de chantier",
+      "statut_physique_texte": "installation de chantier"
+    },
+    {
+      "composante": "C3",
+      "composante_nom": "Mise a niveau",
+      "num_marche": "30/DPA.OZ/SAHA/2025",
+      "objet": "TRAVAUX D'AMENAGEMENT DES LOCAUX DES COOPERATIVES AGRICOLES RELEVANT DE LA ZONE D'ACTION DE LA DIRECTION PROVINCIALE DE L'AGRICULTURE D OUEZZANE",
+      "entreprise": "BATISAGE",
+      "montant_initial": 2390240.16,
+      "montant_engage": 2533654.56,
+      "cp": 2416000.0,
+      "ce": 117654.56,
+      "avenant": 143414.4,
+      "taux_avenant": 0.06,
+      "paiements": [
+        {
+          "dp": "DP1",
+          "montant": 407174.97,
+          "date": "02/06/2026"
+        }
+      ],
+      "nb_decomptes": 1,
+      "montant_paye": 407174.97,
+      "reste_a_payer": 2126479.59,
+      "taux_financier": 0.1607,
+      "taux_financier_source": 0.1607065842472227,
+      "avancement_physique_pct": 60.0,
+      "avancement_physique_estime": true,
+      "phase": "En cours (cooperatives)",
+      "statut_physique_texte": "3 Cop achevé. 2 Cop en cours des travaux. 2 Cop en cours de detérmination des besoins."
+    },
+    {
+      "composante": "C3",
+      "composante_nom": "Mise a niveau",
+      "num_marche": "24/DPA.OZ/SAHA/2023",
+      "objet": "Travaux d'aménagement des locaux des coopératives agricoles relavant de la zone d'action de la Direction Provinciale de l'Agriculture d'Ouezzane",
+      "entreprise": "2MTD",
+      "montant_initial": 1197455.92,
+      "montant_engage": 1269303.26,
+      "cp": null,
+      "ce": null,
+      "avenant": 71847.34,
+      "taux_avenant": 0.06,
+      "paiements": [
+        {
+          "dp": "DP1",
+          "montant": 327570.78,
+          "date": "24/07/2024"
+        },
+        {
+          "dp": "DP2",
+          "montant": 781951.46,
+          "date": "10/12/2024"
+        },
+        {
+          "dp": "DP3",
+          "montant": 83821.91,
+          "date": "30/12/2025"
+        }
+      ],
+      "nb_decomptes": 3,
+      "montant_paye": 1193344.15,
+      "reste_a_payer": 75959.11,
+      "taux_financier": 0.9402,
+      "taux_financier_source": 0.9401568463630984,
+      "avancement_physique_pct": 100.0,
+      "avancement_physique_estime": true,
+      "phase": "Reception",
+      "statut_physique_texte": "Reception def"
+    }
+  ],
+  "anomalies": [
+    {
+      "marche": "04/DPA.OZ/SAHA/2024",
+      "type": "Sequence de decomptes non continue",
+      "detail": "Decompte(s) absent(s) : DP2 (les DP enregistres ne se suivent pas).",
+      "severite": "moyenne"
+    },
+    {
+      "marche": "04/DPA.OZ/SAHA/2024",
+      "type": "Champs budgetaires CP/CE incomplets",
+      "detail": "Un seul des deux credits (CP ou CE) est renseigne.",
+      "severite": "faible"
+    },
+    {
+      "marche": "04/DPA.OZ/SAHA/2024",
+      "type": "Avancement physique non chiffre",
+      "detail": "Statut renseigne en texte ('second œuvre') -> converti en 65.0% (indicatif).",
+      "severite": "faible"
+    },
+    {
+      "marche": "05/DPA.OZ/SAHA/2024",
+      "type": "Champs budgetaires CP/CE incomplets",
+      "detail": "Un seul des deux credits (CP ou CE) est renseigne.",
+      "severite": "faible"
+    },
+    {
+      "marche": "05/DPA.OZ/SAHA/2024",
+      "type": "Avancement physique non chiffre",
+      "detail": "Statut renseigne en texte ('second œuvre') -> converti en 65.0% (indicatif).",
+      "severite": "faible"
+    },
+    {
+      "marche": "26/DPA.OZ/SAHA/2025",
+      "type": "Champs budgetaires CP/CE incomplets",
+      "detail": "Un seul des deux credits (CP ou CE) est renseigne.",
+      "severite": "faible"
+    },
+    {
+      "marche": "24/DPA.OZ/SAHA/2025",
+      "type": "Champs budgetaires CP/CE incomplets",
+      "detail": "Un seul des deux credits (CP ou CE) est renseigne.",
+      "severite": "faible"
+    },
+    {
+      "marche": "25/DPA.OZ/SAHA/2025",
+      "type": "Champs budgetaires CP/CE incomplets",
+      "detail": "Un seul des deux credits (CP ou CE) est renseigne.",
+      "severite": "faible"
+    },
+    {
+      "marche": "25/DPA.OZ/SAHA/2025",
+      "type": "Avancement physique non chiffre",
+      "detail": "Statut renseigne en texte ('installation de chantier') -> converti en 10.0% (indicatif).",
+      "severite": "faible"
+    },
+    {
+      "marche": "35/DPA.OZ/SAHA/2025",
+      "type": "Avancement physique non chiffre",
+      "detail": "Statut renseigne en texte ('installation de chantier') -> converti en 10.0% (indicatif).",
+      "severite": "faible"
+    },
+    {
+      "marche": "30/DPA.OZ/SAHA/2025",
+      "type": "Avancement physique non chiffre",
+      "detail": "Statut renseigne en texte ('3 Cop achevé. 2 Cop en cours des travaux. 2 Cop en cours de detérmination des besoins.') -> converti en 60.0% (indicatif).",
+      "severite": "faible"
+    },
+    {
+      "marche": "24/DPA.OZ/SAHA/2023",
+      "type": "Avancement physique non chiffre",
+      "detail": "Statut renseigne en texte ('Reception def') -> converti en 100.0% (indicatif).",
+      "severite": "faible"
+    }
+  ]
+}
