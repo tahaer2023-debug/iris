@@ -1,0 +1,9 @@
+{
+	"id": "iris-apple-import",
+	"name": "Iris — Apple Notes & Reminders Import",
+	"version": "0.1.0",
+	"minAppVersion": "1.4.0",
+	"description": "Import your macOS Apple Notes and Reminders into your vault as Markdown files. Desktop (macOS) only.",
+	"author": "Iris",
+	"isDesktopOnly": true
+}
