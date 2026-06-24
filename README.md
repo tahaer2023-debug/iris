@@ -1,0 +1,90 @@
+# Iris — Import Apple Notes & Reminders dans Obsidian
+
+Plugin Obsidian (macOS, application **desktop** uniquement) qui importe tes
+**Notes Apple** et tes **Rappels Apple** dans ton coffre sous forme de fichiers
+Markdown. La synchronisation est **unidirectionnelle** : Apple → Obsidian.
+Côté Obsidian, les fichiers sont en lecture (tu peux les relire/réimporter, ils
+ne sont jamais renvoyés vers les apps Apple).
+
+## Comment ça marche
+
+Le plugin exécute des scripts **JXA** (`osascript -l JavaScript`) qui
+interrogent les applications Notes et Rappels, puis convertit le résultat :
+
+- **Notes** → un fichier `.md` par note. Le contenu HTML d'Apple Notes est
+  converti en Markdown (via [Turndown](https://github.com/mixmark-io/turndown)).
+  La hiérarchie de dossiers d'Apple Notes est recréée (option activable).
+- **Rappels** → par défaut, un fichier `.md` par liste, avec des cases à cocher
+  compatibles avec le plugin [Tasks](https://publish.obsidian.md/tasks/) :
+
+  ```markdown
+  - [ ] Acheter du lait ⏫ 📅 2026-06-24
+  - [x] Vieille tâche ✅ 2026-06-01
+  ```
+
+## Installation (depuis les sources)
+
+> Pré-requis : [Node.js](https://nodejs.org) 18+ et un Mac.
+
+```bash
+git clone <ce-dépôt> iris
+cd iris
+npm install
+npm run build      # génère main.js
+```
+
+Copie ensuite `main.js`, `manifest.json` (et `styles.css` s'il existe) dans le
+dossier de plugins de ton coffre :
+
+```
+<TonCoffre>/.obsidian/plugins/iris-apple-import/
+```
+
+Puis active **Iris — Apple Notes & Reminders Import** dans
+*Paramètres → Plugins tiers*.
+
+Pour développer : `npm run dev` (recompile à chaque modification).
+
+## Utilisation
+
+- Clique sur l'icône ⬇️ dans la barre latérale, **ou**
+- Ouvre la palette de commandes (`Cmd+P`) et choisis :
+  - **Import Apple Notes**
+  - **Import Apple Reminders**
+  - **Import Apple Notes and Reminders**
+
+### Autorisation macOS (important)
+
+Au premier import, macOS demande l'autorisation pour qu'Obsidian **pilote**
+Notes et Rappels. Accepte la demande. Si tu l'as refusée par erreur, va dans :
+
+*Réglages Système → Confidentialité et sécurité → Automatisation → Obsidian*
+
+et coche **Notes** et **Rappels**.
+
+## Paramètres
+
+| Paramètre | Par défaut | Description |
+|---|---|---|
+| Dossier des notes | `Apple Notes` | Où écrire les notes importées |
+| Préserver la hiérarchie | activé | Recrée les dossiers d'Apple Notes |
+| Ajouter du frontmatter | activé | Stocke l'id Apple, le dossier et les dates en YAML |
+| Dossier des rappels | `Apple Reminders` | Où écrire les rappels importés |
+| Un fichier par liste | activé | Sinon, un fichier par rappel |
+| Inclure les rappels terminés | activé | Importe aussi les rappels cochés |
+| Écraser les fichiers existants | activé | Réimporter rafraîchit les fichiers (Apple fait foi) |
+
+## Limites connues
+
+- **macOS uniquement.** Les apps Notes/Rappels Apple ne sont pas accessibles
+  par script sur iOS ni sur les autres OS.
+- Synchronisation **unidirectionnelle** : les modifications faites dans Obsidian
+  ne remontent pas vers Apple.
+- Les pièces jointes/images d'Apple Notes ne sont pas (encore) exportées ; seul
+  le texte est converti.
+- Un gros volume de notes peut prendre quelques secondes (un Apple event par
+  propriété, lecture optimisée en lot).
+
+## Licence
+
+MIT
