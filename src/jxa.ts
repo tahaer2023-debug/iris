@@ -15,6 +15,8 @@ export interface RawNote {
 	folder: string; // "/"-separated path, e.g. "Work/Projects"
 	creationDate: string | null; // ISO 8601
 	modificationDate: string | null; // ISO 8601
+	/** Attachment file names (only populated when attachment export is on). */
+	attachments?: string[];
 }
 
 export interface RawReminder {
@@ -30,12 +32,24 @@ export interface RawReminder {
 }
 
 /**
- * Reads every note from the Notes app, preserving the (possibly nested)
- * folder hierarchy across all accounts.
+ * Builds the JXA script that reads every note from the Notes app,
+ * preserving the (possibly nested) folder hierarchy across all accounts.
+ *
+ * @param includeAttachments When true, each note also reports the file
+ * names of its attachments. This adds one Apple event per note, so it is
+ * only requested when attachment export is enabled.
  */
-export const NOTES_JXA = String.raw`
+export function buildNotesJxa(includeAttachments: boolean): string {
+	return NOTES_JXA_TEMPLATE.replace(
+		"/*__INCLUDE_ATTACHMENTS__*/",
+		includeAttachments ? "true" : "false"
+	);
+}
+
+const NOTES_JXA_TEMPLATE = String.raw`
 function run() {
 	const Notes = Application('Notes');
+	const INCLUDE_ATTACHMENTS = /*__INCLUDE_ATTACHMENTS__*/;
 
 	function iso(d) {
 		try { return d ? d.toISOString() : null; } catch (e) { return null; }
@@ -83,14 +97,20 @@ function run() {
 
 	const out = [];
 	for (let i = 0; i < ids.length; i++) {
-		out.push({
+		const note = {
 			id: ids[i],
 			name: names[i] || 'Untitled',
 			body: bodies[i] || '',
 			folder: idToFolder[ids[i]] || '',
 			creationDate: iso(created[i]),
 			modificationDate: iso(modified[i])
-		});
+		};
+		if (INCLUDE_ATTACHMENTS) {
+			let attNames = [];
+			try { attNames = all[i].attachments.name(); } catch (e) { attNames = []; }
+			note.attachments = (attNames || []).filter(function (n) { return !!n; });
+		}
+		out.push(note);
 	}
 	return JSON.stringify(out);
 }

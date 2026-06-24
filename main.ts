@@ -6,11 +6,17 @@ import {
 	PluginSettingTab,
 	Setting,
 } from "obsidian";
-import { DEFAULT_SETTINGS, IrisSettings } from "./src/settings";
+import {
+	DEFAULT_SETTINGS,
+	IrisSettings,
+	SyncTarget,
+} from "./src/settings";
 import { ImportResult, Importer } from "./src/importer";
 
 export default class IrisPlugin extends Plugin {
 	settings: IrisSettings;
+	private busy = false;
+	private syncIntervalId: number | null = null;
 
 	async onload() {
 		await this.loadSettings();
@@ -38,15 +44,47 @@ export default class IrisPlugin extends Plugin {
 		});
 
 		this.addSettingTab(new IrisSettingTab(this.app, this));
+
+		if (this.settings.syncOnStartup) {
+			this.app.workspace.onLayoutReady(() => {
+				void this.autoSync();
+			});
+		}
+		this.setupAutoSync();
 	}
 
-	private isSupported(): boolean {
+	onunload() {
+		if (this.syncIntervalId !== null) {
+			window.clearInterval(this.syncIntervalId);
+			this.syncIntervalId = null;
+		}
+	}
+
+	/** (Re)installs the recurring auto-sync timer from current settings. */
+	setupAutoSync() {
+		if (this.syncIntervalId !== null) {
+			window.clearInterval(this.syncIntervalId);
+			this.syncIntervalId = null;
+		}
+		const mins = this.settings.autoSyncIntervalMinutes;
+		if (mins && mins > 0) {
+			this.syncIntervalId = window.setInterval(
+				() => void this.autoSync(),
+				mins * 60 * 1000
+			);
+			this.registerInterval(this.syncIntervalId);
+		}
+	}
+
+	private isSupported(notify = true): boolean {
 		if (!Platform.isDesktopApp) {
-			new Notice("Iris: Apple import only works in the desktop app.");
+			if (notify)
+				new Notice("Iris: Apple import only works in the desktop app.");
 			return false;
 		}
 		if (Platform.isMacOS === false) {
-			new Notice("Iris: Apple Notes/Reminders import requires macOS.");
+			if (notify)
+				new Notice("Iris: Apple Notes/Reminders import requires macOS.");
 			return false;
 		}
 		return true;
@@ -58,31 +96,62 @@ export default class IrisPlugin extends Plugin {
 		await this.runImport("reminders");
 	}
 
-	private async runImport(kind: "notes" | "reminders") {
-		if (!this.isSupported()) return;
+	/** Background import triggered by the timer or on startup. */
+	private async autoSync() {
+		if (!this.isSupported(false)) return;
+		const target: SyncTarget = this.settings.autoSyncTargets;
+		if (target === "both" || target === "notes") {
+			await this.runImport("notes", { silent: true });
+		}
+		if (target === "both" || target === "reminders") {
+			await this.runImport("reminders", { silent: true });
+		}
+	}
+
+	private async runImport(
+		kind: "notes" | "reminders",
+		opts: { silent?: boolean } = {}
+	) {
+		if (!this.isSupported(!opts.silent)) return;
+		if (this.busy) {
+			if (!opts.silent)
+				new Notice("Iris: an import is already running.");
+			return;
+		}
+		this.busy = true;
+
 		const label = kind === "notes" ? "notes" : "reminders";
-		const notice = new Notice(`Iris: importing Apple ${label}…`, 0);
+		const progress = opts.silent
+			? null
+			: new Notice(`Iris: importing Apple ${label}…`, 0);
 		try {
 			const importer = new Importer(this.app, this.settings);
 			const result: ImportResult =
 				kind === "notes"
 					? await importer.importNotes()
 					: await importer.importReminders();
-			notice.hide();
-			new Notice(
+			progress?.hide();
+
+			const summary =
 				`Iris: imported ${result.imported} ${label}` +
-					(result.skipped
-						? `, skipped ${result.skipped} existing`
-						: "") +
-					` → ${result.folder}`
-			);
+				(result.skipped ? `, skipped ${result.skipped} existing` : "") +
+				` → ${result.folder}`;
+			// Stay quiet on a no-op background sync; always report otherwise.
+			if (!opts.silent || result.imported > 0 || result.warning) {
+				new Notice(summary);
+			}
+			if (result.warning) {
+				new Notice(`Iris: ${result.warning}`, 10000);
+			}
 		} catch (e) {
-			notice.hide();
+			progress?.hide();
 			console.error("Iris import failed", e);
 			new Notice(
 				`Iris: failed to import ${label}. ${(e as Error).message}`,
 				10000
 			);
+		} finally {
+			this.busy = false;
 		}
 	}
 
@@ -108,6 +177,7 @@ class IrisSettingTab extends PluginSettingTab {
 		const { containerEl } = this;
 		containerEl.empty();
 
+		/* ----------------------------- Notes ----------------------------- */
 		new Setting(containerEl).setName("Apple Notes").setHeading();
 
 		new Setting(containerEl)
@@ -140,9 +210,7 @@ class IrisSettingTab extends PluginSettingTab {
 
 		new Setting(containerEl)
 			.setName("Add frontmatter")
-			.setDesc(
-				"Store the Apple id, folder and dates as YAML frontmatter."
-			)
+			.setDesc("Store the Apple id, folder and dates as YAML frontmatter.")
 			.addToggle((t) =>
 				t
 					.setValue(this.plugin.settings.addFrontmatter)
@@ -152,6 +220,39 @@ class IrisSettingTab extends PluginSettingTab {
 					})
 			);
 
+		/* -------------------------- Attachments -------------------------- */
+		new Setting(containerEl).setName("Attachments").setHeading();
+
+		new Setting(containerEl)
+			.setName("Export note attachments")
+			.setDesc(
+				"Copy images/files from Apple Notes and embed them. " +
+					"Requires Obsidian to have Full Disk Access. Slower."
+			)
+			.addToggle((t) =>
+				t
+					.setValue(this.plugin.settings.exportAttachments)
+					.onChange(async (value) => {
+						this.plugin.settings.exportAttachments = value;
+						await this.plugin.saveSettings();
+					})
+			);
+
+		new Setting(containerEl)
+			.setName("Attachments folder")
+			.setDesc("Vault folder where exported attachments are written.")
+			.addText((text) =>
+				text
+					.setPlaceholder("Apple Notes/_attachments")
+					.setValue(this.plugin.settings.attachmentsFolder)
+					.onChange(async (value) => {
+						this.plugin.settings.attachmentsFolder =
+							value.trim() || "Apple Notes/_attachments";
+						await this.plugin.saveSettings();
+					})
+			);
+
+		/* --------------------------- Reminders --------------------------- */
 		new Setting(containerEl).setName("Apple Reminders").setHeading();
 
 		new Setting(containerEl)
@@ -194,6 +295,54 @@ class IrisSettingTab extends PluginSettingTab {
 					})
 			);
 
+		/* ------------------------- Automatic sync ------------------------ */
+		new Setting(containerEl).setName("Automatic sync").setHeading();
+
+		new Setting(containerEl)
+			.setName("Sync on startup")
+			.setDesc("Run an import automatically when Obsidian launches.")
+			.addToggle((t) =>
+				t
+					.setValue(this.plugin.settings.syncOnStartup)
+					.onChange(async (value) => {
+						this.plugin.settings.syncOnStartup = value;
+						await this.plugin.saveSettings();
+					})
+			);
+
+		new Setting(containerEl)
+			.setName("Sync interval (minutes)")
+			.setDesc("Re-import automatically on this interval. 0 disables it.")
+			.addText((text) =>
+				text
+					.setPlaceholder("0")
+					.setValue(
+						String(this.plugin.settings.autoSyncIntervalMinutes)
+					)
+					.onChange(async (value) => {
+						const n = Math.max(0, Math.floor(Number(value) || 0));
+						this.plugin.settings.autoSyncIntervalMinutes = n;
+						await this.plugin.saveSettings();
+						this.plugin.setupAutoSync();
+					})
+			);
+
+		new Setting(containerEl)
+			.setName("What to auto-sync")
+			.addDropdown((d) =>
+				d
+					.addOption("both", "Notes and reminders")
+					.addOption("notes", "Notes only")
+					.addOption("reminders", "Reminders only")
+					.setValue(this.plugin.settings.autoSyncTargets)
+					.onChange(async (value) => {
+						this.plugin.settings.autoSyncTargets =
+							value as SyncTarget;
+						await this.plugin.saveSettings();
+					})
+			);
+
+		/* ----------------------------- General --------------------------- */
 		new Setting(containerEl).setName("General").setHeading();
 
 		new Setting(containerEl)

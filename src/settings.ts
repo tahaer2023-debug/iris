@@ -13,7 +13,21 @@ export interface IrisSettings {
 	overwriteExisting: boolean;
 	/** Add YAML frontmatter (id, dates, source) to imported notes. */
 	addFrontmatter: boolean;
+
+	/** Export Apple Notes attachments (needs Full Disk Access). */
+	exportAttachments: boolean;
+	/** Vault folder where exported attachments are written. */
+	attachmentsFolder: string;
+
+	/** Run an import automatically when Obsidian starts. */
+	syncOnStartup: boolean;
+	/** Auto-import interval in minutes; 0 disables the timer. */
+	autoSyncIntervalMinutes: number;
+	/** What the automatic sync imports. */
+	autoSyncTargets: SyncTarget;
 }
+
+export type SyncTarget = "both" | "notes" | "reminders";
 
 export const DEFAULT_SETTINGS: IrisSettings = {
 	notesFolder: "Apple Notes",
@@ -23,4 +37,9 @@ export const DEFAULT_SETTINGS: IrisSettings = {
 	remindersAsTaskList: true,
 	overwriteExisting: true,
 	addFrontmatter: true,
+	exportAttachments: false,
+	attachmentsFolder: "Apple Notes/_attachments",
+	syncOnStartup: false,
+	autoSyncIntervalMinutes: 0,
+	autoSyncTargets: "both",
 };

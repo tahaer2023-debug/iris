@@ -1,8 +1,9 @@
 import { App, normalizePath, TFolder } from "obsidian";
 import TurndownService from "turndown";
 import { IrisSettings } from "./settings";
-import { NOTES_JXA, REMINDERS_JXA, RawNote, RawReminder } from "./jxa";
+import { buildNotesJxa, REMINDERS_JXA, RawNote, RawReminder } from "./jxa";
 import { runJxaJson } from "./osascript";
+import { AttachmentExporter } from "./attachments";
 import {
 	isoToDate,
 	sanitizeName,
@@ -14,6 +15,8 @@ export interface ImportResult {
 	imported: number;
 	skipped: number;
 	folder: string;
+	/** Non-fatal warning (e.g. attachments could not be read). */
+	warning?: string;
 }
 
 export class Importer {
@@ -34,9 +37,20 @@ export class Importer {
 	/* ----------------------------- Notes ----------------------------- */
 
 	async importNotes(): Promise<ImportResult> {
-		const notes = await runJxaJson<RawNote[]>(NOTES_JXA);
+		const includeAttachments = this.settings.exportAttachments;
+		const notes = await runJxaJson<RawNote[]>(
+			buildNotesJxa(includeAttachments)
+		);
 		const base = sanitizePath(this.settings.notesFolder) || "Apple Notes";
 		await this.ensureFolder(base);
+
+		const exporter = includeAttachments
+			? new AttachmentExporter(
+					this.app,
+					sanitizePath(this.settings.attachmentsFolder) ||
+						`${base}/_attachments`
+			  )
+			: null;
 
 		const usedPaths = new Set<string>();
 		let imported = 0;
@@ -58,15 +72,27 @@ export class Importer {
 			);
 			const path = normalizePath(`${dir}/${fileName}.md`);
 
-			const wrote = await this.writeFile(path, this.noteToMarkdown(note));
+			let embeds: string[] = [];
+			if (exporter && note.attachments && note.attachments.length) {
+				embeds = await exporter.export(note.attachments);
+			}
+
+			const wrote = await this.writeFile(
+				path,
+				this.noteToMarkdown(note, embeds)
+			);
 			if (wrote) imported++;
 			else skipped++;
 		}
 
-		return { imported, skipped, folder: base };
+		const warning =
+			exporter && exporter.hadIndexError
+				? "Some attachments could not be read — grant Obsidian Full Disk Access."
+				: undefined;
+		return { imported, skipped, folder: base, warning };
 	}
 
-	private noteToMarkdown(note: RawNote): string {
+	private noteToMarkdown(note: RawNote, embeds: string[] = []): string {
 		let body = "";
 		try {
 			body = this.turndown.turndown(note.body || "");
@@ -75,6 +101,15 @@ export class Importer {
 			body = (note.body || "").replace(/<[^>]+>/g, "");
 		}
 		body = body.replace(/\n{3,}/g, "\n\n").trim();
+
+		if (embeds.length) {
+			const attachmentBlock = embeds
+				.map((p) => `![[${p}]]`)
+				.join("\n");
+			body = body
+				? `${body}\n\n## Attachments\n\n${attachmentBlock}`
+				: `## Attachments\n\n${attachmentBlock}`;
+		}
 
 		if (!this.settings.addFrontmatter) {
 			return body ? `${body}\n` : "";

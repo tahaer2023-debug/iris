@@ -62,6 +62,30 @@ Notes et Rappels. Accepte la demande. Si tu l'as refusée par erreur, va dans :
 
 et coche **Notes** et **Rappels**.
 
+### Pièces jointes (Full Disk Access)
+
+Si tu actives **Export note attachments**, le plugin copie les images et
+fichiers attachés de tes notes dans un dossier du coffre et les intègre avec
+`![[…]]`. Les fichiers d'Apple Notes vivent dans un conteneur protégé : il faut
+donner à Obsidian un **Accès complet au disque** :
+
+*Réglages Système → Confidentialité et sécurité → Accès complet au disque →
+Obsidian* (puis redémarre Obsidian).
+
+Sans cette autorisation, le texte est importé normalement mais les pièces
+jointes sont ignorées (un avertissement s'affiche).
+
+### Synchronisation automatique
+
+Tu peux importer automatiquement, sans rien cliquer :
+
+- **Sync on startup** : un import est lancé au démarrage d'Obsidian.
+- **Sync interval (minutes)** : réimport périodique (0 = désactivé).
+- **What to auto-sync** : notes, rappels, ou les deux.
+
+Les imports automatiques sont silencieux quand rien ne change ; sinon un bref
+message récapitule. Deux imports ne se chevauchent jamais.
+
 ## Paramètres
 
 | Paramètre | Par défaut | Description |
@@ -72,6 +96,11 @@ et coche **Notes** et **Rappels**.
 | Dossier des rappels | `Apple Reminders` | Où écrire les rappels importés |
 | Un fichier par liste | activé | Sinon, un fichier par rappel |
 | Inclure les rappels terminés | activé | Importe aussi les rappels cochés |
+| Exporter les pièces jointes | désactivé | Copie images/fichiers des notes (Accès complet au disque requis) |
+| Dossier des pièces jointes | `Apple Notes/_attachments` | Où copier les pièces jointes |
+| Sync au démarrage | désactivé | Import automatique au lancement d'Obsidian |
+| Intervalle de sync (min) | `0` | Réimport périodique ; 0 = désactivé |
+| Cible de l'auto-sync | les deux | Notes, rappels, ou les deux |
 | Écraser les fichiers existants | activé | Réimporter rafraîchit les fichiers (Apple fait foi) |
 
 ## Limites connues
@@ -80,10 +109,12 @@ et coche **Notes** et **Rappels**.
   par script sur iOS ni sur les autres OS.
 - Synchronisation **unidirectionnelle** : les modifications faites dans Obsidian
   ne remontent pas vers Apple.
-- Les pièces jointes/images d'Apple Notes ne sont pas (encore) exportées ; seul
-  le texte est converti.
+- L'export des pièces jointes repère les fichiers **par nom** dans le conteneur
+  d'Apple Notes ; en cas de noms identiques, c'est le premier trouvé qui est
+  utilisé. Nécessite l'Accès complet au disque.
 - Un gros volume de notes peut prendre quelques secondes (un Apple event par
-  propriété, lecture optimisée en lot).
+  propriété, lecture optimisée en lot ; l'export des pièces jointes ajoute un
+  événement par note).
 
 ## Licence
 
