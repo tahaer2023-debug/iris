@@ -1,0 +1,351 @@
+<title>Infographie — Pistes rurales d’Ouezzane</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --page:#f7f7f4; --surface:#fcfcfb;
+  --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+  --grid:#e1e0d9; --baseline:#c3c2b7; --ring:rgba(11,11,11,.10);
+  --s1:#2a78d6; --s2:#1baf7a;
+  --st-acheve:#0ca30c; --st-normale:#2a78d6; --st-encours:#4a3aa7;
+  --st-faible:#c98500; --st-retard:#d03b3b; --st-nondem:#898781; --st-autre:#b3b1a8;
+  --tooltip-bg:#1f1f1d; --tooltip-ink:#fcfcfb;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --page:#0d0d0d; --surface:#1a1a19;
+    --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --baseline:#383835; --ring:rgba(255,255,255,.10);
+    --s1:#3987e5; --s2:#199e70;
+    --st-normale:#3987e5; --st-encours:#9085e9; --st-faible:#eda100;
+    --st-retard:#e66767; --st-autre:#5a5955;
+    --tooltip-bg:#f2f1ec; --tooltip-ink:#141412;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#0d0d0d; --surface:#1a1a19;
+  --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781;
+  --grid:#2c2c2a; --baseline:#383835; --ring:rgba(255,255,255,.10);
+  --s1:#3987e5; --s2:#199e70;
+  --st-acheve:#0ca30c; --st-normale:#3987e5; --st-encours:#9085e9; --st-faible:#eda100;
+  --st-retard:#e66767; --st-nondem:#898781; --st-autre:#5a5955;
+  --tooltip-bg:#f2f1ec; --tooltip-ink:#141412;
+}
+:root[data-theme="light"]{
+  --page:#f7f7f4; --surface:#fcfcfb;
+  --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+  --grid:#e1e0d9; --baseline:#c3c2b7; --ring:rgba(11,11,11,.10);
+  --s1:#2a78d6; --s2:#1baf7a;
+  --st-acheve:#0ca30c; --st-normale:#2a78d6; --st-encours:#4a3aa7;
+  --st-faible:#c98500; --st-retard:#d03b3b; --st-nondem:#898781; --st-autre:#b3b1a8;
+  --tooltip-bg:#1f1f1d; --tooltip-ink:#fcfcfb;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);
+  font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.col{max-width:880px;margin:0 auto;padding:44px 22px 72px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-2)}
+h1{margin:.3rem 0 .4rem;font-size:clamp(26px,4.5vw,38px);line-height:1.15;text-wrap:balance;font-weight:750}
+.lede{color:var(--ink-2);font-size:16.5px;max-width:62ch;margin:0}
+/* hero */
+.hero{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 8px;align-items:stretch}
+.hero .big{flex:1.6 1 280px;background:var(--surface);border:1px solid var(--ring);border-radius:14px;padding:22px 24px}
+.hero .big .n{font-size:clamp(52px,8vw,72px);font-weight:700;line-height:1.02;letter-spacing:-.01em}
+.hero .big .u{font-size:22px;font-weight:600;color:var(--ink-2)}
+.hero .big .d{color:var(--ink-2);margin-top:6px;max-width:40ch}
+.hero .side{flex:1 1 220px;display:grid;gap:14px}
+.mini{background:var(--surface);border:1px solid var(--ring);border-radius:14px;padding:14px 18px}
+.mini .n{font-size:27px;font-weight:650;line-height:1.1}
+.mini .n span{font-size:16px;font-weight:500;color:var(--ink-2)}
+.mini .l{font-size:13px;color:var(--ink-2)}
+/* road divider */
+.road{position:relative;height:22px;margin:34px 0 26px}
+.road::before{content:"";position:absolute;inset:9px 0 auto;height:4px;border-radius:2px;background:var(--grid)}
+.road::after{content:"";position:absolute;inset:10.5px 4% auto;height:1px;
+  background:repeating-linear-gradient(90deg,var(--muted) 0 14px,transparent 14px 28px)}
+section h2{font-size:21px;margin:0 0 4px;font-weight:700;text-wrap:balance}
+section .sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--ring);border-radius:14px;padding:20px 22px}
+/* waffle */
+.waffle{display:grid;grid-template-columns:repeat(11,1fr);gap:7px;max-width:560px}
+.waffle button{all:unset;aspect-ratio:1;border-radius:5px;background:var(--wc);cursor:pointer;min-width:0}
+.waffle button:hover,.waffle button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wlegend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:13.5px;color:var(--ink-2)}
+.wlegend span{white-space:nowrap}
+.wlegend i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:6px;background:var(--wc)}
+.wlegend b{color:var(--ink);font-weight:650}
+/* charts */
+svg{display:block;width:100%;height:auto}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--ink-2);margin:0 0 10px}
+.legend .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+/* meter section */
+.meterwrap{margin-top:6px}
+.meter{height:18px;border-radius:9px;background:color-mix(in srgb,var(--s1) 15%,var(--surface));overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--s1);border-radius:9px;
+  transition:width .9s cubic-bezier(.2,.7,.3,1)}
+@media (prefers-reduced-motion:reduce){.meter i{transition:none}}
+.meterlbl{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2);margin-top:7px}
+/* vigilance */
+.vigi{border-left:4px solid var(--st-retard);border-radius:14px}
+.vigi .stat-row{display:flex;flex-wrap:wrap;gap:6px 34px;margin:10px 0 14px}
+.vigi .stat-row div b{font-size:24px;font-weight:700}
+.vigi .stat-row div span{display:block;font-size:12.5px;color:var(--ink-2)}
+.vlist{margin:0;padding:0;list-style:none;font-size:14px}
+.vlist li{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--grid)}
+.vlist .who{flex:1;min-width:0}
+.vlist .who b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vlist .who span{font-size:12.5px;color:var(--muted)}
+.vlist .vbar{width:110px;height:6px;border-radius:3px;flex:none;
+  background:color-mix(in srgb,var(--vc) 16%,var(--surface))}
+.vlist .vbar i{display:block;height:100%;background:var(--vc);border-radius:3px}
+.vlist .vp{width:44px;text-align:right;font-variant-numeric:tabular-nums;font-weight:650;flex:none}
+footer{margin-top:40px;font-size:12.5px;color:var(--muted);max-width:80ch}
+#tip{position:fixed;z-index:10;pointer-events:none;background:var(--tooltip-bg);color:var(--tooltip-ink);
+  border-radius:8px;padding:8px 11px;font-size:12.5px;line-height:1.45;max-width:320px;
+  box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:0;transition:opacity .1s}
+#tip .t-title{font-weight:600;margin-bottom:2px}
+#tip .t-sub{opacity:.8}
+@media (prefers-reduced-motion:reduce){#tip{transition:none}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+section{margin-bottom:8px}
+</style>
+
+<div class="col">
+<header>
+  <div class="eyebrow">Province d’Ouezzane · DPA · Génération Green</div>
+  <h1>Les pistes rurales d’Ouezzane, en une page</h1>
+  <p class="lede">Quatre campagnes de travaux (2023–2026) pour désenclaver les douars de la province :
+  voici où en est le programme, marché par marché, à juillet 2026.</p>
+</header>
+
+<div class="hero">
+  <div class="big">
+    <div class="n" id="h-km">427,4<span class="u"> km</span></div>
+    <div class="d">de pistes rurales et agricoles programmées — l’équivalent d’un trajet Ouezzane–Marrakech par la route.</div>
+  </div>
+  <div class="side">
+    <div class="mini"><div class="n">55</div><div class="l">marchés de travaux, dans 6 cercles</div></div>
+    <div class="mini"><div class="n">553,7 <span>MDH</span></div><div class="l">de montants engagés (TTC)</div></div>
+    <div class="mini"><div class="n">237,2 <span>MDH</span></div><div class="l">de décomptes déjà émis</div></div>
+  </div>
+</div>
+
+<div class="road" role="presentation"></div>
+
+<section>
+  <h2>Un marché, une case : l’état du portefeuille</h2>
+  <p class="sub">Chaque case représente un marché — survolez pour voir le détail</p>
+  <div class="card">
+    <div class="waffle" id="waffle"></div>
+    <div class="wlegend" id="wlegend"></div>
+  </div>
+</section>
+
+<div class="road" role="presentation"></div>
+
+<section>
+  <h2>42,8 % des engagements déjà payés</h2>
+  <p class="sub">Cumul des décomptes émis (DP1…DP11) rapporté aux montants engagés</p>
+  <div class="card meterwrap">
+    <div class="meter"><i id="meter-fill"></i></div>
+    <div class="meterlbl"><span>237,2 MDH émis</span><span>553,7 MDH engagés</span></div>
+  </div>
+</section>
+
+<div class="road" role="presentation"></div>
+
+<section>
+  <h2>Une montée en charge continue depuis 2023</h2>
+  <p class="sub">Montants engagés et émis par année de marché, en millions de dirhams —
+  les marchés 2026 (115 MDH) démarrent tout juste</p>
+  <div class="card">
+    <div class="legend" id="lg-annee"></div>
+    <div id="ch-annee"></div>
+  </div>
+</section>
+
+<div class="road" role="presentation"></div>
+
+<section>
+  <h2>Zoumi concentre un tiers du linéaire</h2>
+  <p class="sub">Kilomètres programmés par cercle (16 marchés sans cercle renseigné)</p>
+  <div class="card"><div id="ch-cercle"></div></div>
+</section>
+
+<div class="road" role="presentation"></div>
+
+<section>
+  <h2>Points de vigilance : 13 marchés à surveiller</h2>
+  <p class="sub">Marchés signalés « en retard » ou « à cadence faible » dans la situation de juillet 2026</p>
+  <div class="card vigi">
+    <div class="stat-row">
+      <div><b>117,7 km</b><span>de linéaire concerné</span></div>
+      <div><b>153,6 MDH</b><span>engagés sur ces marchés</span></div>
+      <div><b>33 %</b><span>d’émission seulement</span></div>
+    </div>
+    <ul class="vlist" id="vlist"></ul>
+  </div>
+</section>
+
+<footer>
+  <p>Source : <em>Situation_pistes.xlsx</em> (DPA Ouezzane), situation juillet 2026 — programme
+  « Agriculture résiliente et éco-efficiente », axe n°1, composante pistes rurales.
+  Montants TTC ; « émis » = cumul des décomptes provisoires. Un tableau de bord interactif
+  détaillé accompagne cette infographie.</p>
+</footer>
+</div>
+<div id="tip" role="status"></div>
+
+<script>
+const DATA = [{"m": "05/2023", "an": 2023, "st": "Achevé", "obj": "Travaux d’aménagement d’une piste rurale et agricole sur une distance d’environ 8 Km au niveau de la Commune territoriale Bni Quolla, province d’Ouezzane.", "ti": "AZZOUZ JAOUAD", "ce": "Ouezzane", "co": "Bni Quolla", "km": 8, "kr": 8, "eng": 9501603.36, "em": 8425772.7, "tx": 0.8868, "dm": 10, "ap": "Travaux achevés", "et": "RD 13/06/2026", "ob": null}, {"m": "17/2023", "an": 2023, "st": "Achevé", "obj": "Travaux d’aménagement et confortement des pistes rurales au niveau de la province d'Ouezzane", "ti": "AZZOUZ ABDELGHAFOUR", "ce": "Zoumi", "co": "Toutes les communes", "km": 24.1, "kr": null, "eng": 5603160, "em": 4780873.19, "tx": 0.8532, "dm": 6, "ap": "Travaux achevés", "et": "RP 08/11/2025", "ob": null}, {"m": "20/2023", "an": 2023, "st": "Achevé", "obj": "Travaux de construction d'environ de 3km de pistes rurales au niveau de la C/T d'asjen relevant a la zone d’action de la DPA de Ouezzane.", "ti": "LAMLIHTRAV", "ce": "Ouezzane", "co": "Asjen", "km": 3, "kr": 3, "eng": 4675060, "em": 4599489.27, "tx": 0.9838, "dm": 6, "ap": "Travaux achevés", "et": "RD juin 2025", "ob": null}, {"m": "21/2023", "an": 2023, "st": "Achevé", "obj": "Travaux de la piste du Douar NAZIA commune MOQRISSAT, Province de Ouezzane.", "ti": "LAMLIHTRAV", "ce": "Mokrisset", "co": "Mokrisset", "km": 1.6, "kr": 1.6, "eng": 3317000.28, "em": 2778135.04, "tx": 0.8375, "dm": 12, "ap": "Travaux achevés", "et": "RD juin 2025", "ob": null}, {"m": "22/2023", "an": 2023, "st": "Achevé", "obj": "Travaux de la piste reliant la route Moqrisset Zoumi et Douar Kliaa commune Zoumi, Province de Ouezzane.", "ti": "EL MOUZAZI NOUREDDIN", "ce": "Zoumi", "co": "Zoumi", "km": 9, "kr": null, "eng": 6885917.3, "em": 6178953.1, "tx": 0.8973, "dm": 12, "ap": "Travaux achevés", "et": "RD 21/05/2026", "ob": null}, {"m": "25/2023", "an": 2023, "st": "Achevé", "obj": "Travaux de consruction de la piste rurale reliant RP4103 et Douar Tizirane d'environ 6,6 Km au niveau de la commune rurale Ain beada, province d'Ouezzane", "ti": "LAMLIHTRAV", "ce": "Mokrisset", "co": "Ain Beida", "km": 6.6, "kr": 6.6, "eng": 7439047.77, "em": 7470889.05, "tx": 1.0043, "dm": 12, "ap": "Travaux achevés", "et": "RD 20/12/2025", "ob": "Augmentation"}, {"m": "28/2023", "an": 2023, "st": "Achevé", "obj": "Travaux de construction d’environ de 9 km de pistes rurales au niveau de la C/T de Brikcha relevant a la zone d’action de la DPA de Ouezzane.", "ti": "AZZOUZ ABDELGHAFOUR", "ce": "Mokrisset", "co": "Brikcha", "km": 9.7, "kr": null, "eng": 12655764, "em": 10532444.64, "tx": 0.8322, "dm": 6, "ap": "Travaux achevés", "et": "RD 17/06/2026", "ob": null}, {"m": "01/2024", "an": 2024, "st": "Achevé", "obj": "Travaux de construction d’environ de 6.5 km de pistes rurales au niveau des C/T de Ouennana, et Lamjaara, relevant a la zone d’action de la DPA de Ouezzane.", "ti": "LAMLIHTRAV", "ce": "Ouezzane", "co": "Ouennana + Lamjaara", "km": 6.5, "kr": 6.5, "eng": 9404532, "em": 7214634.06, "tx": 0.7671, "dm": 8, "ap": "Travaux achevés", "et": "RD 20/12/2025", "ob": null}, {"m": "09/2024", "an": 2024, "st": "Achevé", "obj": "Travaux d’aménagement de la piste rurale sur une longueur d'environ de 3.5km dans la commune territoriale de Teroual, relevant de la zone d’action de la DPA de Ouazzane.", "ti": "FACILIT TRAV", "ce": "Ouezzane", "co": "Teroual", "km": 3.5, "kr": null, "eng": 4076251.2, "em": 3474142.47, "tx": 0.8523, "dm": 6, "ap": "Travaux achevés", "et": "RD 05/06/2026", "ob": null}, {"m": "13/2024", "an": 2024, "st": "Achevé", "obj": "Travaux d’aménagement de la piste reliant Asouil vers Douar Nefzi sur une longueur de 10 km. Commune territoriale de Moqrisset, province Ouazzane", "ti": "SOUFOUH AL KOBRA", "ce": "Mokrisset", "co": "Mokrisset", "km": 10, "kr": null, "eng": 9607352.4, "em": 8827357.25, "tx": 0.9188, "dm": 8, "ap": "Travaux achevés", "et": "RP 28/07/2025", "ob": null}, {"m": "14/2024", "an": 2024, "st": "Achevé", "obj": "Travaux d’aménagement de la piste reliant la RP4103 à Douar Alqliaa sur une longueur d’environ de 4 Km, à la Commune territoriale Zoumi, province Ouazzane.", "ti": "ECHCHAIBI", "ce": "Zoumi", "co": "Zoumi", "km": 4, "kr": null, "eng": 3831391.2, "em": 3293916.7, "tx": 0.8597, "dm": 6, "ap": "Travaux achevés", "et": "RD 30/05/2026", "ob": null}, {"m": "17/2024", "an": 2024, "st": "Achevé", "obj": "Travaux de construction de la piste rurale au niveau de la C/T de Ain Beida relevant à la zone d’action de la DPA de Ouezzane, Province d’Ouezzane", "ti": "TRADUTRAD", "ce": "Mokrisset", "co": "Ain Beida", "km": 10.5, "kr": null, "eng": 13919496, "em": 13799938.39, "tx": 0.9914, "dm": 8, "ap": "Travaux achevés", "et": "RP 01/09/2025", "ob": "Avenant"}, {"m": "22/2024", "an": 2024, "st": "Achevé", "obj": "Travaux de construction d'environ 15 km de pistes rurales au niveau des C/T de Sidi Bousber relevant à la zone d’action de la DPA de Ouezzane.", "ti": "TRADUTRAD", "ce": "Ouezzane", "co": "Sidi Bousber", "km": 15, "kr": null, "eng": 15860568, "em": 15162291.55, "tx": 0.956, "dm": 12, "ap": "Travaux achevés", "et": "RP jan 2026", "ob": null}, {"m": "25/2024", "an": 2024, "st": "Achevé", "obj": "Travaux d'aménagement de la piste reliant la voie de contournement et ouezzane sur environ de 2,2 km au niveau de la province d'Ouezzane.", "ti": "BADR GENIE", "ce": "Ouezzane", "co": "Ouezzane", "km": 2.2, "kr": 2.2, "eng": 4300530.24, "em": 4445881.1, "tx": 1.0338, "dm": 6, "ap": "Travaux achevés", "et": "RP 30/06/2025", "ob": "Avenant et Augmentation"}, {"m": "31/2023", "an": 2023, "st": "Cadence normale", "obj": "Travaux de la piste rurale reliant la RN 13 et Douar STAR Commune ASJEN, province de Ouezzane.", "ti": "GHARBAL AYOUB", "ce": "Mokrisset", "co": "Asjen", "km": 5.6, "kr": null, "eng": 6982033.41, "em": 5013634.53, "tx": 0.7181, "dm": 12, "ap": "Revêtement superficiel", "et": "Cadence normale", "ob": "Avenant et Augmentation"}, {"m": "03/2024", "an": 2024, "st": "Cadence normale", "obj": "Travaux des pistes relevant de la commune Sidi Ahmed Chrif dans la zone d'action de la Direction Provinciale de l'Agriculture d'Ouazzane, province Ouazzane", "ti": "LAMLIHTRAV", "ce": "Al Wahda", "co": "Sidi Ahmed Chrif", "km": 6, "kr": null, "eng": 7017610.32, "em": 6684198.92, "tx": 0.9525, "dm": 12, "ap": "Nettoyage et finition", "et": "Cadence normale", "ob": null}, {"m": "24/2024", "an": 2024, "st": "Cadence normale", "obj": "Travaux de construction de pistes rurales sur une distance d'environ 10 Km au niveau de de la C/T de Kalaat Bouqorra relevant de la zone d’action de la DPA de Ouazzane.", "ti": "LAMLIHTRAV", "ce": "Zoumi", "co": "Bouqorra", "km": 10, "kr": null, "eng": 15118356, "em": 14002661.16, "tx": 0.9262, "dm": 12, "ap": "Revêtement superficiel et gabion", "et": "Cadence normale", "ob": "Avenant"}, {"m": "28/2024", "an": 2024, "st": "Cadence normale", "obj": "Travaux de construction de la piste rurale desservant le douar Zourek et Lhaddarine sis à la C/T Teroual sur une longueur de 04 km, au niveau de la province d’Ouezzane.", "ti": "EL MANSOURY MOHAMED", "ce": "Non précisé", "co": "Terroual", "km": 4, "kr": null, "eng": 4915302, "em": 4971865.11, "tx": 1.0115, "dm": null, "ap": "Nettoyage et finition", "et": "Cadence normale", "ob": "Avenant et d’augmentation"}, {"m": "37/2024", "an": 2024, "st": "Cadence normale", "obj": "Travaux de construction de la piste rurale sur une distance d'environ 15 Km au niveau de la C/T de Zghira relevant à la zone d’action de la DPA de Ouezzane.", "ti": "TRADUTRAD", "ce": "Al Wahda", "co": "Zghira", "km": 15, "kr": null, "eng": 15930217.63, "em": 16149375.48, "tx": 1.0138, "dm": 12, "ap": "Finition et nettoyage", "et": "Cadence normale", "ob": "Avenant et d’augmentation"}, {"m": "06/2025", "an": 2025, "st": "Cadence normale", "obj": "Travaux de construction de la piste rurale sur une distance de 8 km reliant la RN 13 et douar Zemouriyen au niveau du C/T Bni Qolla relevant à la zone d’action de la DPA de Ouezzane.", "ti": "BADR GENIE", "ce": "Ouezzane", "co": "Bni Qolla", "km": 8, "kr": null, "eng": 9943192.2, "em": 10329192.49, "tx": 1.0388, "dm": null, "ap": "Revêtement superficiel et dalot de raccordement avec la RN°13", "et": "Cadence normale", "ob": "Avenant et d’augmentation"}, {"m": "18/2025", "an": 2025, "st": "Cadence normale", "obj": "Travaux de construction de pistes rurales sur une distance d'environ 5,7 Km au niveau de la C/T d’Ouezzane relevant à la zone d’action de la DPA de Ouezzane.", "ti": "A.L.Y TRAVAUX", "ce": "Ouezzane", "co": "Ouezzane", "km": 5.7, "kr": null, "eng": 8615985, "em": 8519318.79, "tx": 0.9888, "dm": null, "ap": "Revêtement superficiel", "et": "Cadence normale", "ob": "Avenant et d’augmentation"}, {"m": "04/2025", "an": 2025, "st": "En cours d'exécution", "obj": "Travaux de construction de pistes rurales sur une distance d'environ 8,5 Km reliant Ain Majdamin, Bakala, la piste Douar Laazib et RP 4104 au niveau de la C/T de Teroual relevant à la zone d’action de la DPA de Ouezzane.", "ti": "AZZOUZ SELLAM", "ce": "Non précisé", "co": "Teroual", "km": 8.5, "kr": null, "eng": 9987237, "em": 1258905.52, "tx": 0.1261, "dm": null, "ap": "travaux de protection de la piste(gabion et fossé)", "et": "En cours d'éxecution", "ob": null}, {"m": "05/2025", "an": 2025, "st": "En cours d'exécution", "obj": "Travaux de construction de la piste rurale sur une distance de 8 km reliant la RR 408 et douar Sidi Bourekba et Chentil via douar Askar et la RR 408 et douar Ouazgana au du C/T Bni Qolla relevant à la zone d’action de la dpa de Ouezzane.", "ti": "FACILIT TRAV", "ce": "Non précisé", "co": "Bni Qolla", "km": 8, "kr": null, "eng": 7833664.4, "em": 6448457.87, "tx": 0.8232, "dm": null, "ap": "Revêtement superficiel", "et": "En cours d'éxecution", "ob": null}, {"m": "07/2025", "an": 2025, "st": "En cours d'exécution", "obj": "Travaux de construction des pistes rurales sur une distance d'environ 12 Km au niveau de la C/T de Bouqorra relevant de la zone d'action de la DPA de Ouazzane.", "ti": "JAOUAD AZZOUZ", "ce": "Non précisé", "co": "Bouqorra", "km": 12, "kr": null, "eng": 14827197.3, "em": 2759067.28, "tx": 0.1861, "dm": null, "ap": "Travaux de terrassement et gabion", "et": "En cours d'éxecution", "ob": null}, {"m": "33/2025", "an": 2025, "st": "En cours d'exécution", "obj": "Travaux de construction de la piste rurale reliante les douars ain bouhassan C/T moqrisset et douar amalou CT Ain beida sur une longeur d'environ de 6km relevant a la zone d’action de la DPA de Ouezzane, Province d'ouezzane", "ti": "STE LAMLIHTRAV SARL", "ce": "Non précisé", "co": "Plusieurs communes", "km": 6, "kr": null, "eng": 8692212, "em": 3247116.12, "tx": 0.3736, "dm": 45999, "ap": "Travaux de protection (gabion)", "et": "En cours d'éxecution", "ob": null}, {"m": "43/2025", "an": 2026, "st": "En cours d'exécution", "obj": "Travaux d'aménagement de la piste rurale desservant Douar Assegui, Douar Hlaoua et Douar Ndamine sur une distance d'environ 8,6 Km au Niveau de la C/T Zoumi relevant à la zone d'action de la DPA d'Ouezzane", "ti": "HORI TRAV SARL", "ce": "Zoumi", "co": "Zoumi", "km": 8.6, "kr": null, "eng": 10478535.02, "em": 0, "tx": 0.0, "dm": null, "ap": "Travaux de terrassement", "et": "En cours d'éxecution", "ob": null}, {"m": "45/2025", "an": 2025, "st": "En cours d'exécution", "obj": "Travaux d’aménagement de 9 km de pistes rurales dans les communes territoriales de Mjaara, Sidi Ahmed Cherif, Sidi Bousber relevant de la province de Ouezzane dans le cadre des projets de l'agriculture solidaire Génération Green»", "ti": "TARFAS LASIAD", "ce": "Non précisé", "co": "Lamjaara, Sidi Ahmed Cherif, Sidi Bousber", "km": 0, "kr": null, "eng": 8388275.23, "em": 1632311.36, "tx": 0.1946, "dm": null, "ap": "Travaux de terrassement et ouvrages de franchissement", "et": "En cours d'éxecution", "ob": null}, {"m": "15/2024", "an": 2024, "st": "En retard", "obj": "Travaux de construction de pistes rurales au niveau de la C/T de Zoumi relevant à la zone d’action de la DPA de Ouezzane, Province d’Ouezzane", "ti": "DHIBA OTHMANE", "ce": "Zoumi", "co": "Zoumi", "km": 13, "kr": null, "eng": 15137520.39, "em": 13195855.03, "tx": 0.8717, "dm": 10, "ap": "Chaussée bétonnière", "et": "En retard", "ob": "Avenant et d’augmentation"}, {"m": "31/2024", "an": 2024, "st": "En retard", "obj": "Travaux de construction de la piste rurale sur une distance d'environ 12.5 km reliant les douars laazib, lamouarda, ramla et hsakra c/t Zoumi relevant à la zone d’action de la dpa de Ouezzane.", "ti": "AZZOUZ SELLAM", "ce": "Zoumi", "co": "Zoumi", "km": 12.5, "kr": null, "eng": 14923224, "em": 5129982.68, "tx": 0.3438, "dm": null, "ap": "Travaux de protection de la piste (gabion et maçonnerie)", "et": "En retard", "ob": null}, {"m": "32/2024", "an": 2024, "st": "En retard", "obj": "Travaux de construction des pistes rurales sur une distance d'environ 8.5 km au niveau des douars AKRAR, LAGHOUIBA, AIN KTAR et GHLOULA C/T de Zoumi province de Ouezzane", "ti": "GHARBAL AYOUB", "ce": "Zoumi", "co": "Zoumi", "km": 8.5, "kr": null, "eng": 10733972.58, "em": 1368956.66, "tx": 0.1275, "dm": 10, "ap": "Pose de conduite d'assainissement (ouvrages de franchissement)", "et": "En retard", "ob": null}, {"m": "29/2025", "an": 2025, "st": "En retard", "obj": "Travaux d amenagement de la piste reliant Jbel bouhlal et Tachta au niveau de la commune de ouezzane, Province d ouezzane", "ti": "HS INFRA SA (EX HYDRO STAR )", "ce": "Ouezzane", "co": "Ouezzane", "km": 0, "kr": null, "eng": 8455940.41, "em": 1058771.52, "tx": 0.1252, "dm": 45982, "ap": "Pose de conduite d'assainissement (ouvrages de franchissement)", "et": "En retard", "ob": null}, {"m": "31/2025", "an": 2025, "st": "En retard", "obj": "Travaux de construction de la piste rurale sur une distance d'environ 10 Km au niveau de la C/T de Ouannana relevant à la zone d’action de la DPA d’Ouezzane.", "ti": "STE BNITRA SARL", "ce": "Non précisé", "co": "Ouannana", "km": 10, "kr": null, "eng": 12035759.4, "em": 1083697.16, "tx": 0.09, "dm": null, "ap": "Travaux de terrassement", "et": "En retard", "ob": null}, {"m": "32/2025", "an": 2025, "st": "En retard", "obj": "Travaux de construction de pistes rurales sur une distance d'environ 8,5 Km au niveau de la C/T de Sidi Ahmed Chrif relevant à la zone d’action de la DPA de Ouezzane.", "ti": "A.D.M.N", "ce": "Non précisé", "co": "Sidi Ahmed Chrif", "km": 8.5, "kr": null, "eng": 10313706.72, "em": 523805.14, "tx": 0.0508, "dm": 45996, "ap": "Travaux de terrassement", "et": "En retard", "ob": null}, {"m": "34/2025", "an": 2025, "st": "En retard", "obj": "Travaux d'aménagement et confortement des pistes rurales au niveau de la province d’Ouezzane", "ti": "WAY PROJETS", "ce": "Non précisé", "co": "Plusieurs communes", "km": 0, "kr": null, "eng": 8553055.2, "em": 2229849.32, "tx": 0.2607, "dm": null, "ap": "Travaux de terrassement et gabion", "et": "En retard", "ob": null}, {"m": "40/2025", "an": 2025, "st": "En retard", "obj": "Travaux de construction de la route reliant la route provinciale 4104 et le centre de la commune BOUQORRA sur une longueur de 8.750 km.", "ti": "ZED'S", "ce": "Non précisé", "co": "Bouqorra", "km": 8.75, "kr": null, "eng": 14648543.2, "em": 1790247.42, "tx": 0.1222, "dm": null, "ap": "Travaux de terrassement et gabion", "et": "En retard", "ob": null}, {"m": "04/2023", "an": 2023, "st": "Cadence faible", "obj": "Travaux d’aménagement d’environ 14 Km de pistes rurales et agricoles dans les C/T de Zoumi et Ouennana, relevant de la zone d’action de la DPA d’Ouezzane, Province d Ouezzane.", "ti": "AZZOUZ JAOUAD", "ce": "Ouezzane", "co": "Zoumi + Ouennana", "km": 14, "kr": null, "eng": 11909736, "em": 7802852.27, "tx": 0.6552, "dm": 12, "ap": "corps de chaussée et revêtement superficiel", "et": "Cadence faible", "ob": null}, {"m": "12/2024", "an": 2024, "st": "Cadence faible", "obj": "Travaux de la piste rurale reliant douar ZAOUIIA et douar MRAJ Commune Zoumi, province de Ouezzane.", "ti": "GHARBAL AYOUB", "ce": "Zoumi", "co": "Zoumi", "km": 7, "kr": null, "eng": 7616297.16, "em": 2221056.72, "tx": 0.2916, "dm": 12, "ap": "Terrassement et pose de conduite", "et": "Cadence faible", "ob": null}, {"m": "26/2023", "an": 2023, "st": "Cadence faible", "obj": "Travaux de la piste reliant centre Boqora et douar Kechkacha, commune Kalaat Bouqorra, Province de Ouezzane", "ti": "EL MOUZAZI NOUREDDIN", "ce": "Zoumi", "co": "Kalaat Boqorra", "km": 12, "kr": null, "eng": 11306709.77, "em": 5180218.33, "tx": 0.4582, "dm": 12, "ap": "Corps de chaussée (GNB)", "et": "Cadence faible", "ob": null}, {"m": "11/2024", "an": 2024, "st": "Cadence faible", "obj": "Travaux d’aménagement des pistes rurales dans les communes territoriales de : Teroual et Zoumi relevant de la zone d’action de la DPA d'Ouazzane", "ti": "COMPETENCE CONSEIL", "ce": "Ouezzane + Zoumi", "co": "Teroual + Zoumi", "km": 13, "kr": null, "eng": 13886541.02, "em": 4160119.63, "tx": 0.2996, "dm": 8, "ap": "travaux de protection de la piste (gabion et fossé)", "et": "Cadence faible", "ob": null}, {"m": "29/2024", "an": 2024, "st": "Cadence faible", "obj": "Travaux de construction de pistes rurales au niveau des C/T de masmouda et m'zafroune relevant à la zone d’action de la DPA de Ouezzane", "ti": "EL MOUZAZI NOUREDDIN", "ce": "Ouezzane", "co": "Masmouda et M'zafroune", "km": 10.5, "kr": null, "eng": 14057253.6, "em": 4377235.88, "tx": 0.3114, "dm": 12, "ap": "Corps de chaussée (GNB)", "et": "Cadence faible", "ob": null}, {"m": "27/2024", "an": 2024, "st": "Non démarré / Programmé", "obj": "Travaux de construction de pistes rurales sur environ 15 km au niveau de la C/T de Sidi Ahmed Chrif relevant à la zone d’action de la DPA de Ouezzane.", "ti": "NASSR EDDINE TRAV", "ce": "Ouezzane", "co": "Sidi Ahmed Chrif", "km": 15, "kr": null, "eng": 14422611.6, "em": 0, "tx": 0.0, "dm": 12, "ap": "OS Approbation : 10/01/2025", "et": "Implantation programmé", "ob": null}, {"m": "49/DPA.OZ/2024", "an": 2024, "st": "Non démarré / Programmé", "obj": "Travaux de construction de la piste reliant les douars ahriz amalo et ain bouhssane au niveau des C/T de Ain Beida et Mokrisset relevant à la zone d’action de la dpa de Ouezzane.", "ti": "GHARBAL AYOUB", "ce": "Non précisé", "co": "Ain beida +Mokrisset", "km": 7.5, "kr": null, "eng": 13701240, "em": 0, "tx": 0.0, "dm": null, "ap": null, "et": "Marché en cours de visa et approbation", "ob": "(non encore engagé)"}, {"m": "41/2025", "an": 2025, "st": "Non démarré / Programmé", "obj": "Travaux de construction de pistes rurales sur une distance d'environ 9 Km reliant Douar Afra et RP 4104 au niveau de la C/T de Zoumi relevant à la zone d’action de la DPA de Ouezzane.", "ti": "STE AZZOUZ ABDELGHAFOUR", "ce": "Zoumi", "co": "Zoumi", "km": 9, "kr": null, "eng": 14836664, "em": 0, "tx": 0.0, "dm": null, "ap": null, "et": "Démarrage des travaux", "ob": null}, {"m": "03/2026", "an": 2026, "st": "Non démarré / Programmé", "obj": "TRAVAUX D'AMENAGEMENT ET CONFORTEMENT DES PISTES RURALES AU NIVEAU DU CERCLE ZOUMI, PROVINCE D’OUEZZANE.", "ti": "LA MAROCAINE D’INGENIERIE", "ce": "Zoumi", "co": "Zoumi", "km": 0, "kr": null, "eng": 12989600, "em": 0, "tx": 0.0, "dm": 12, "ap": null, "et": null, "ob": null}, {"m": "04/2026", "an": 2026, "st": "Non démarré / Programmé", "obj": "TRAVAUX D'AMENAGEMENT ET CONFORTEMENT DES PISTES RURALES AU NIVEAU DU CERCLE ALWAHDA, PROVINCE D’OUEZZANE", "ti": "HORI TRAV SARL", "ce": "Al Wahda", "co": "Non précisé", "km": 0, "kr": null, "eng": 12501590, "em": 0, "tx": 0.0, "dm": 12, "ap": null, "et": null, "ob": null}, {"m": "21/2026", "an": 2026, "st": "Non démarré / Programmé", "obj": "Travaux de construction de pistes rurales sur une distance d'environ de 9 Km reliant Douar AFRA et RP4104 au niveau de la C/T de zoumi relevant à la zone d’action de la DPA de Ouezzane.", "ti": "STE AZZOUZ ABDELGHAFOUR SARL", "ce": "Zoumi", "co": "Zoumi", "km": 9, "kr": null, "eng": 14836664, "em": 0, "tx": 0.0, "dm": 12, "ap": null, "et": null, "ob": null}, {"m": "22/2026", "an": 2026, "st": "Non démarré / Programmé", "obj": "Travaux d’achèvement de pistes rurales reliant douar Takenaouet, Sned et douar Oulad ziane au niveau de la C/T de Beni Qolla relevant à la zone d’action de la DPA d’Ouezzane", "ti": "STE AZZOUZ ABDELGHAFOUR SARL-AU", "ce": "Non précisé", "co": "Beni qolla", "km": 0, "kr": null, "eng": 11140596, "em": 0, "tx": 0.0, "dm": 10, "ap": null, "et": null, "ob": null}, {"m": "24/2026", "an": 2026, "st": "Non démarré / Programmé", "obj": "Travaux de construction de pistes rurales sur une longueur d'environ de 8 Km au niveau de la C/T d'Asjen relevant à la zone d’action de la DPA de Ouezzane.", "ti": "STE AZZOUZ ABDELGHAFOUR SARL", "ce": "Ouezzane", "co": "Asjen", "km": 8, "kr": null, "eng": 11376984, "em": 0, "tx": 0.0, "dm": 12, "ap": null, "et": null, "ob": null}, {"m": "25/2026", "an": 2026, "st": "Non démarré / Programmé", "obj": "Travaux d'aménagement de la pistes rurales desservant douar TEOUISSA, Douar DEHARI et Douar Hjar abass sur une distance D'environ 6 Km au niveau de la CT LAMJAARA relevant à la zone d'action de la DPA D'OUEZZANE.", "ti": "STE TRAM BULDING SARL", "ce": "Non précisé", "co": "LAMJAARA", "km": 6, "kr": null, "eng": 8089488, "em": 0, "tx": 0.0, "dm": 8, "ap": null, "et": null, "ob": null}, {"m": "26/2026", "an": 2026, "st": "Non démarré / Programmé", "obj": "Travaux de construction des pistes rurales sur une distance d'environ 7 Km au niveau de Douar Chaara, Dar Haidour, Send et Mesqua PROVINCE D'OUEZZANE.", "ti": "EL MANSOURY MOHAMED", "ce": "Non précisé", "co": "Non précisé", "km": 7, "kr": null, "eng": 11188400, "em": 0, "tx": 0.0, "dm": 8, "ap": null, "et": null, "ob": null}, {"m": "28/2026", "an": 2026, "st": "Non démarré / Programmé", "obj": "Travaux de construction de pistes rurales sur une longueur d'environ 6 Km au niveau de la C/T de Teroual relevant à la zone d’action de la DPA de Ouezzane.", "ti": "STE SMIR TRAV SARL", "ce": "Non précisé", "co": "teroual", "km": 6, "kr": null, "eng": 8603040, "em": 0, "tx": 0.0, "dm": 8, "ap": null, "et": null, "ob": null}, {"m": "31/2026", "an": 2026, "st": "Non démarré / Programmé", "obj": "Travaux d'aménagement des pistes rurales desservant douar Ouled Yacoub sur une distance D'environ 3,5 Km au niveau de la CT Zoumi relevant à la zone d'action de la DPA D'OUEZZANE.", "ti": "STE HORI-TRAV SARL", "ce": "Zoumi", "co": "Zoumi", "km": 3.5, "kr": null, "eng": 4548548.61, "em": 0, "tx": 0.0, "dm": 8, "ap": null, "et": null, "ob": null}, {"m": "32/2026", "an": 2026, "st": "Non démarré / Programmé", "obj": "Travaux d’achèvement de pistes rurales reliant RP5307, Douar Bir Ibrahim et Douar Handia sis à la C/T de Lamjaara sur environ 8,5 km au niveau de la province d’Ouezzane", "ti": "STE BOUHAJA SARL", "ce": "Zoumi", "co": "Zoumi", "km": 8.5, "kr": null, "eng": 9355680, "em": 0, "tx": 0.0, "dm": 12, "ap": null, "et": null, "ob": null}, {"m": "10/2024", "an": 2024, "st": "Autre", "obj": "Travaux d’aménagement des pistes rurales dans les communes territoriales de : Zghira et Bouqorra relevant de la zone d’action de la DPA de Ouazzane.", "ti": "AVANZA", "ce": "Ouezzane + Zoumi", "co": "Zghira 2 et Bouqorra 9.5", "km": 11, "kr": null, "eng": 11900832, "em": 3819692.49, "tx": 0.321, "dm": 8, "ap": null, "et": null, "ob": null}, {"m": "03/2025", "an": 2025, "st": "Autre", "obj": "Travaux de construction de la piste rurale reliant la RP 5307, douar bir ibrahim et douar handia sis à la c/t de lamjaara sur environ 08 km, au niveau de la province d’ouezzane.", "ti": "AVANZA", "ce": "Non précisé", "co": "Lamjaara", "km": 8, "kr": null, "eng": 779049.36, "em": 1232004.6, "tx": 1.5814, "dm": 24, "ap": null, "et": null, "ob": null}];
+
+const STATUTS=["Achevé","Cadence normale","En cours d'exécution","En retard","Cadence faible","Non démarré / Programmé","Autre"];
+const STCOLOR={"Achevé":"--st-acheve","Cadence normale":"--st-normale","En cours d'exécution":"--st-encours",
+  "En retard":"--st-retard","Cadence faible":"--st-faible","Non démarré / Programmé":"--st-nondem","Autre":"--st-autre"};
+const css=v=>`var(${v})`;
+const fmt=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1});
+const fmt0=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0});
+const M=v=>fmt.format(v/1e6);
+
+/* tooltip */
+const tip=document.getElementById('tip');
+function showTip(evt,title,lines){
+  tip.replaceChildren();
+  const t=document.createElement('div');t.className='t-title';t.textContent=title;tip.appendChild(t);
+  lines.forEach(s=>{const d=document.createElement('div');d.className='t-sub';d.textContent=s;tip.appendChild(d);});
+  tip.style.opacity=1;moveTip(evt);
+}
+function moveTip(evt){
+  const w=tip.offsetWidth,x=Math.min(evt.clientX+14,innerWidth-w-8);
+  tip.style.left=x+'px';tip.style.top=Math.max(8,evt.clientY-tip.offsetHeight-12)+'px';
+}
+function hideTip(){tip.style.opacity=0;}
+
+/* waffle */
+const waffle=document.getElementById('waffle');
+const order=[...DATA].sort((a,b)=>STATUTS.indexOf(a.st)-STATUTS.indexOf(b.st));
+for(const d of order){
+  const b=document.createElement('button');
+  b.style.setProperty('--wc',css(STCOLOR[d.st]));
+  b.setAttribute('aria-label',`Marché ${d.m} — ${d.st}`);
+  const lines=[
+    (d.ce&&d.ce!=='Non précisé'?d.ce+' · ':'')+(d.co||''),
+    (d.km?fmt.format(d.km)+' km · ':'')+(d.eng?M(d.eng)+' MDH engagés':'montant non renseigné'),
+    d.tx!=null?`taux d’émission ${fmt0.format(d.tx*100)} %`:'', d.st + (d.ap? ' — '+d.ap:'')
+  ].filter(Boolean);
+  const show=e=>showTip(e,`Marché ${d.m} (${d.an})`,lines);
+  b.addEventListener('pointermove',show);
+  b.addEventListener('pointerleave',hideTip);
+  b.addEventListener('focus',()=>showTip({clientX:innerWidth/2,clientY:220},`Marché ${d.m} (${d.an})`,lines));
+  b.addEventListener('blur',hideTip);
+  waffle.appendChild(b);
+}
+const wlegend=document.getElementById('wlegend');
+for(const s of STATUTS){
+  const n=DATA.filter(d=>d.st===s).length; if(!n) continue;
+  const span=document.createElement('span');span.style.setProperty('--wc',css(STCOLOR[s]));
+  const i=document.createElement('i');
+  const b=document.createElement('b');b.textContent=n+' ';
+  span.append(i,b,document.createTextNode(s==='Non démarré / Programmé'?'non démarrés':s.toLowerCase()));
+  wlegend.appendChild(span);
+}
+
+/* meter */
+requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  document.getElementById('meter-fill').style.width='42.8%';
+}));
+
+/* svg helpers */
+const NS='http://www.w3.org/2000/svg';
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function txt(p,x,y,s,a){const t=el('text',Object.assign({x,y,'font-size':12,fill:'var(--ink-2)'},a||{}),p);t.textContent=s;return t;}
+function barPath(x,y,w,h,dir){
+  let r=Math.min(4,dir==='r'?w/2:h/2);if(r<.5)r=0;
+  if(dir==='r')return `M${x},${y} H${x+w-r} Q${x+w},${y} ${x+w},${y+r} V${y+h-r} Q${x+w},${y+h} ${x+w-r},${y+h} H${x} Z`;
+  return `M${x},${y+h} V${y+r} Q${x},${y} ${x+r},${y} H${x+w-r} Q${x+w},${y} ${x+w},${y+r} V${y+h} Z`;
+}
+
+/* columns per year */
+(function(){
+  const lg=document.getElementById('lg-annee');
+  for(const [name,color] of [['Engagé','var(--s1)'],['Émis','var(--s2)']]){
+    const s=document.createElement('span');
+    const sw=document.createElement('i');sw.className='sw';sw.style.background=color;
+    s.append(sw,document.createTextNode(name));lg.appendChild(s);
+  }
+  const years=[...new Set(DATA.map(d=>d.an))].sort();
+  const data=years.map(y=>{
+    const g=DATA.filter(d=>d.an===y);
+    return {y,eng:g.reduce((a,d)=>a+(d.eng||0),0)/1e6,em:g.reduce((a,d)=>a+(d.em||0),0)/1e6,n:g.length};
+  });
+  const W=820,H=280,padL=46,padR=10,padT=22,padB=28;
+  const box=document.getElementById('ch-annee');
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Engagements et émissions par année en MDH'},box);
+  const maxV=250, ih=H-padT-padB, iw=W-padL-padR;
+  const yPix=v=>padT+ih-(v/maxV)*ih;
+  for(let i=0;i<=5;i++){
+    const v=maxV*i/5,y=yPix(v);
+    el('line',{x1:padL,y1:y,x2:W-padR,y2:y,stroke:i?'var(--grid)':'var(--baseline)','stroke-width':1},svg);
+    txt(svg,padL-8,y+4,fmt0.format(v),{'text-anchor':'end',fill:'var(--muted)','font-size':11});
+  }
+  const band=iw/data.length,bw=24;
+  data.forEach((d,i)=>{
+    const cx=padL+band*i+band/2, x1=cx-bw-1, x2=cx+1;
+    if(d.eng>0)el('path',{d:barPath(x1,yPix(d.eng),bw,padT+ih-yPix(d.eng),'u'),fill:'var(--s1)'},svg);
+    if(d.em>0)el('path',{d:barPath(x2,yPix(d.em),bw,padT+ih-yPix(d.em),'u'),fill:'var(--s2)'},svg);
+    if(d.eng>0)txt(svg,x1+bw/2,yPix(d.eng)-6,fmt0.format(d.eng),{'text-anchor':'middle','font-size':11.5,fill:'var(--ink)','font-weight':600});
+    if(d.em>0)txt(svg,x2+bw/2,yPix(d.em)-6,fmt0.format(d.em),{'text-anchor':'middle','font-size':11.5,fill:'var(--ink-2)'});
+    txt(svg,cx,H-8,d.y+' · '+d.n+' marchés',{'text-anchor':'middle',fill:'var(--ink-2)','font-size':12});
+    const hit=el('rect',{x:padL+band*i,y:padT,width:band,height:ih,fill:'transparent'},svg);
+    hit.addEventListener('pointermove',e=>showTip(e,`Marchés ${d.y}`,[
+      `${M(d.eng*1e6)} MDH engagés`,`${M(d.em*1e6)} MDH émis`,
+      d.eng?`taux d’émission ${fmt0.format(d.em/d.eng*100)} %`:'' ].filter(Boolean)));
+    hit.addEventListener('pointerleave',hideTip);
+  });
+})();
+
+/* km per cercle */
+(function(){
+  const map=new Map();
+  DATA.forEach(d=>{const k=d.ce||'Non précisé';
+    const o=map.get(k)||{km:0,n:0};o.km+=d.km||0;o.n++;map.set(k,o);});
+  const groups=[...map.entries()].map(([ce,o])=>({ce,...o})).sort((a,b)=>b.km-a.km);
+  const W=820,rowH=36,padL=170,padR=92,H=groups.length*rowH+6;
+  const box=document.getElementById('ch-cercle');
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Kilomètres par cercle'},box);
+  const maxKm=Math.max(...groups.map(g=>g.km)),scale=(W-padL-padR)/maxKm;
+  groups.forEach((g,i)=>{
+    const y=i*rowH+6,h=22;
+    txt(svg,padL-12,y+h/2+4,g.ce,{'text-anchor':'end',fill:'var(--ink-2)','font-size':13});
+    el('path',{d:barPath(padL,y,Math.max(g.km*scale,2),h,'r'),fill:'var(--s1)'},svg);
+    txt(svg,padL+Math.max(g.km*scale,2)+9,y+h/2+4,fmt.format(g.km)+' km',{'font-weight':600,fill:'var(--ink)','font-size':12.5});
+    const hit=el('rect',{x:0,y:y-4,width:W,height:rowH,fill:'transparent'},svg);
+    hit.addEventListener('pointermove',e=>showTip(e,g.ce,[`${fmt.format(g.km)} km programmés`,`${g.n} marchés`]));
+    hit.addEventListener('pointerleave',hideTip);
+  });
+})();
+
+/* vigilance list */
+(function(){
+  const list=DATA.filter(d=>d.st==='En retard'||d.st==='Cadence faible')
+    .sort((a,b)=>(a.tx??0)-(b.tx??0));
+  const ul=document.getElementById('vlist');
+  for(const d of list){
+    const li=document.createElement('li');
+    li.style.setProperty('--vc',css(STCOLOR[d.st]));
+    const who=document.createElement('div');who.className='who';
+    const b=document.createElement('b');
+    b.textContent=`Marché ${d.m} — ${d.co||d.ce||''}`;b.title=d.obj||'';
+    const s=document.createElement('span');
+    s.textContent=[d.km?fmt.format(d.km)+' km':null, d.eng?M(d.eng)+' MDH':null, d.ap].filter(Boolean).join(' · ');
+    who.append(b,s);
+    const bar=document.createElement('div');bar.className='vbar';
+    const i=document.createElement('i');i.style.width=Math.min(d.tx??0,1)*100+'%';bar.appendChild(i);
+    const vp=document.createElement('div');vp.className='vp';
+    vp.textContent=d.tx!=null?fmt0.format(d.tx*100)+' %':'—';
+    li.append(who,bar,vp);
+    ul.appendChild(li);
+  }
+})();
+</script>
