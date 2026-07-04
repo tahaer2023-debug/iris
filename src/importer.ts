@@ -116,6 +116,7 @@ export class Importer {
 		}
 
 		const fm: string[] = ["---", "source: apple-notes"];
+		if (note.name) fm.push(`title: ${yamlString(note.name)}`);
 		fm.push(`apple_id: ${yamlString(note.id)}`);
 		if (note.folder) fm.push(`apple_folder: ${yamlString(note.folder)}`);
 		const created = isoToDate(note.creationDate);

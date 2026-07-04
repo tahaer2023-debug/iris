@@ -19,6 +19,11 @@ export interface IrisSettings {
 	/** Vault folder where exported attachments are written. */
 	attachmentsFolder: string;
 
+	/** Generate an Obsidian Bases (.base) database of the imported items. */
+	generateBase: boolean;
+	/** Vault path of the generated .base file. */
+	baseFilePath: string;
+
 	/** Run an import automatically when Obsidian starts. */
 	syncOnStartup: boolean;
 	/** Auto-import interval in minutes; 0 disables the timer. */
@@ -39,6 +44,8 @@ export const DEFAULT_SETTINGS: IrisSettings = {
 	addFrontmatter: true,
 	exportAttachments: false,
 	attachmentsFolder: "Apple Notes/_attachments",
+	generateBase: true,
+	baseFilePath: "Apple Notes database.base",
 	syncOnStartup: false,
 	autoSyncIntervalMinutes: 0,
 	autoSyncTargets: "both",

@@ -12,6 +12,7 @@ import {
 	SyncTarget,
 } from "./src/settings";
 import { ImportResult, Importer } from "./src/importer";
+import { BaseGenerator } from "./src/base";
 
 export default class IrisPlugin extends Plugin {
 	settings: IrisSettings;
@@ -41,6 +42,12 @@ export default class IrisPlugin extends Plugin {
 			id: "import-apple-all",
 			name: "Import Apple Notes and Reminders",
 			callback: () => void this.importAll(),
+		});
+
+		this.addCommand({
+			id: "rebuild-notes-database",
+			name: "Rebuild notes database (.base)",
+			callback: () => void this.rebuildDatabase(),
 		});
 
 		this.addSettingTab(new IrisSettingTab(this.app, this));
@@ -143,6 +150,10 @@ export default class IrisPlugin extends Plugin {
 			if (result.warning) {
 				new Notice(`Iris: ${result.warning}`, 10000);
 			}
+			// Make sure the database exists; never clobber user view tweaks.
+			if (this.settings.generateBase) {
+				await this.ensureDatabase();
+			}
 		} catch (e) {
 			progress?.hide();
 			console.error("Iris import failed", e);
@@ -152,6 +163,35 @@ export default class IrisPlugin extends Plugin {
 			);
 		} finally {
 			this.busy = false;
+		}
+	}
+
+	/**
+	 * Creates the .base database file if it doesn't exist yet. Silent and
+	 * non-fatal: an import must never fail because of the database.
+	 */
+	private async ensureDatabase() {
+		try {
+			await new BaseGenerator(this.app, this.settings).write(false);
+		} catch (e) {
+			console.error("Iris: could not create the .base database", e);
+		}
+	}
+
+	/** Explicitly (re)writes the .base database, overwriting an existing one. */
+	private async rebuildDatabase() {
+		try {
+			const { path } = await new BaseGenerator(
+				this.app,
+				this.settings
+			).write(true);
+			new Notice(`Iris: notes database written to ${path}`);
+		} catch (e) {
+			console.error("Iris: rebuilding the .base database failed", e);
+			new Notice(
+				`Iris: failed to write the database. ${(e as Error).message}`,
+				10000
+			);
 		}
 	}
 
@@ -291,6 +331,40 @@ class IrisSettingTab extends PluginSettingTab {
 					.setValue(this.plugin.settings.includeCompletedReminders)
 					.onChange(async (value) => {
 						this.plugin.settings.includeCompletedReminders = value;
+						await this.plugin.saveSettings();
+					})
+			);
+
+		/* ------------------------- Notes database ------------------------ */
+		new Setting(containerEl).setName("Notes database").setHeading();
+
+		new Setting(containerEl)
+			.setName("Generate a database (.base) file")
+			.setDesc(
+				"Create an Obsidian Bases database with table views of all " +
+					"imported notes and reminders (Obsidian 1.9+, core Bases " +
+					"plugin). Created after an import if missing; use the " +
+					"'Rebuild notes database' command to overwrite it."
+			)
+			.addToggle((t) =>
+				t
+					.setValue(this.plugin.settings.generateBase)
+					.onChange(async (value) => {
+						this.plugin.settings.generateBase = value;
+						await this.plugin.saveSettings();
+					})
+			);
+
+		new Setting(containerEl)
+			.setName("Database file path")
+			.setDesc("Vault path of the generated .base file.")
+			.addText((text) =>
+				text
+					.setPlaceholder("Apple Notes database.base")
+					.setValue(this.plugin.settings.baseFilePath)
+					.onChange(async (value) => {
+						this.plugin.settings.baseFilePath =
+							value.trim() || "Apple Notes database.base";
 						await this.plugin.saveSettings();
 					})
 			);

@@ -75,6 +75,30 @@ Obsidian* (puis redémarre Obsidian).
 Sans cette autorisation, le texte est importé normalement mais les pièces
 jointes sont ignorées (un avertissement s'affiche).
 
+### Base de données des notes (Obsidian Bases)
+
+Le plugin peut générer un fichier **`.base`** — une base de données native
+d'Obsidian (cœur **Bases**, Obsidian 1.9+) — qui regroupe **toutes tes notes et
+rappels importés** dans des vues tableau triables et filtrables :
+
+- **All notes** : toutes les notes, avec titre, dossier Apple, dates de
+  création et de modification (triées par modification récente) ;
+- **Recent notes** : les 25 dernières notes modifiées ;
+- **Reminders** : les rappels, avec liste, échéance et statut.
+
+Les vues s'appuient sur le frontmatter YAML écrit à l'import (`source`,
+`title`, `apple_folder`, `created`, `modified`…). Si le frontmatter est
+désactivé, le filtre retombe sur les dossiers d'import.
+
+- Le fichier (par défaut `Apple Notes database.base`, à la racine du coffre)
+  est **créé automatiquement après un import** s'il n'existe pas. Il n'est
+  jamais écrasé automatiquement : tes personnalisations de vues faites dans
+  Obsidian sont conservées.
+- Pour le régénérer depuis zéro : commande **Rebuild notes database (.base)**
+  dans la palette (`Cmd+P`).
+- Ouvre le fichier dans Obsidian pour parcourir la base ; tu peux y ajouter tes
+  propres vues, filtres, tris et colonnes.
+
 ### Synchronisation automatique
 
 Tu peux importer automatiquement, sans rien cliquer :
@@ -98,6 +122,8 @@ message récapitule. Deux imports ne se chevauchent jamais.
 | Inclure les rappels terminés | activé | Importe aussi les rappels cochés |
 | Exporter les pièces jointes | désactivé | Copie images/fichiers des notes (Accès complet au disque requis) |
 | Dossier des pièces jointes | `Apple Notes/_attachments` | Où copier les pièces jointes |
+| Générer la base de données (.base) | activé | Crée une base Obsidian (Bases) de toutes les notes et rappels importés |
+| Chemin du fichier .base | `Apple Notes database.base` | Où écrire la base de données |
 | Sync au démarrage | désactivé | Import automatique au lancement d'Obsidian |
 | Intervalle de sync (min) | `0` | Réimport périodique ; 0 = désactivé |
 | Cible de l'auto-sync | les deux | Notes, rappels, ou les deux |
